@@ -1113,5 +1113,15 @@ SELECT *,
        END AS triangle
 FROM triangle;
 _____________________________________________________________________________________________________________________________
-day 9 :()
+day 9 :(2-11-2026) Natural join
+
+NATURAL JOIN = Automatically joins two tables using their common column names without writing an ON condition.
+student : (name , age dept_id):
+Department : (dept_id ,  dept) :
+automatically detects dept_id as common
+SELECT name , age , dept FROM Student natural JOIN Department ;
+
+No common column = No matching condition = All possible combinations (Cartesian product).
+______________________________________________________________________________________________________________________________
+day 10 : ()
 ______________________________________________________________________________________________________________________________
