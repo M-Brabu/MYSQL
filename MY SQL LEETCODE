@@ -568,5 +568,40 @@ query :
 select date_id , make_name , count(distinct lead_id) as unique_leads , count(distinct partner_id) as unique_partners 
 from DailySales group by date_id , make_name; 
 ____________________________________________________________________________________________________________________________
-17)
+17)Product Sales Analysis I : 1068
+
+Input: 
+Sales table:
++---------+------------+------+----------+-------+
+| sale_id | product_id | year | quantity | price |
++---------+------------+------+----------+-------+ 
+| 1       | 100        | 2008 | 10       | 5000  |
+| 2       | 100        | 2009 | 12       | 5000  |
+| 7       | 200        | 2011 | 15       | 9000  |
++---------+------------+------+----------+-------+
+Product table:
++------------+--------------+
+| product_id | product_name |
++------------+--------------+
+| 100        | Nokia        |
+| 200        | Apple        |
+| 300        | Samsung      |
++------------+--------------+
+Output: 
++--------------+-------+-------+
+| product_name | year  | price |
++--------------+-------+-------+
+| Nokia        | 2008  | 5000  |
+| Nokia        | 2009  | 5000  |
+| Apple        | 2011  | 9000  |
++--------------+-------+-------+
+
+solution 1 : inner join 
+select p.product_name , s.year ,  s.price from Sales s left  join Product p on p.product_id = s.product_id;
+
+solution 2 : natural join
+select product_name , year , price from Sales a natural join Product b
+
 ____________________________________________________________________________________________________________________________
+18)
+___________________________________________________________________________________________________________________________
